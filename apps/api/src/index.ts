@@ -114,6 +114,8 @@ export function createApp(options: CreateAppOptions = {}) {
             event: "smtp_send_failed",
             requestId,
             errorName: err instanceof Error ? err.name : "UnknownError",
+            errorCode: (err as { code?: string })?.code ?? null,
+            errorMessage: err instanceof Error ? err.message : null,
           })
         );
         set.status = 502;
