@@ -1,0 +1,13 @@
+{
+  "name": "aurelia-residences",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev:web": "npm --prefix apps/web run dev",
+    "dev:api": "bun run --cwd apps/api dev",
+    "build": "npm --prefix apps/web run build",
+    "lint": "npm --prefix apps/web run lint",
+    "typecheck": "npm --prefix apps/web run typecheck && bun run --cwd apps/api typecheck",
+    "test": "bun run --cwd apps/api test"
+  }
+}
