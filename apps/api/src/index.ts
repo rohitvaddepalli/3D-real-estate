@@ -74,7 +74,7 @@ export function createApp(options: CreateAppOptions = {}) {
       }
 
       const validation = validateBookingPayload(body);
-      if (!validation.ok) {
+      if ("issues" in validation) {
         set.status = 422;
         if (validation.isHoneypot) {
           console.warn(JSON.stringify({ event: "honeypot_rejected", requestId }));
